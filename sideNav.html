@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>شريط التنقل الجانبي الثابت</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      font-family: 'Tajawal', Arial, sans-serif;
+      background: #f7fafc;
+      min-height: 100vh;
+    }
+    /* Side nav main styles */
+    .liwan-sidenav {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 80px;
+      height: 100vh;
+      background: #4c6b82;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      box-shadow: 2px 0 18px rgba(40,54,90,0.07);
+    }
+    .liwan-sidenav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .liwan-sidenav li {
+      margin-bottom: 24px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      outline: 0;
+    }
+    .liwan-sidenav li:last-child { margin-bottom: 0; }
+    .liwan-side-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 60px;
+      height: 60px;
+      background: transparent;
+      border-radius: 12px;
+      color: #f8ebd7;
+      font-size: 24px;
+      text-decoration: none;
+      position: relative;
+      transition: background 0.15s, box-shadow 0.18s;
+      outline: none;
+      border: none;
+      cursor: pointer;
+      margin-right: 0;
+      margin-left: 0;
+    }
+    .liwan-side-link:focus, .liwan-side-link:hover {
+      background: #365069;
+      box-shadow: 0 3px 18px rgba(31,59,77,0.13);
+    }
+
+    .liwan-side-link .liwan-icon-label {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      right: 70px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #1f3b4d;
+      color: #f8ebd7;
+      padding: 10px 22px 10px 15px;
+      border-radius: 0 10px 10px 0;
+      white-space: nowrap;
+      font-size: 1.08em;
+      font-weight: 700;
+      min-width: 80px;
+      margin-right: 0;
+      margin-left: 0;
+      transition: opacity 0.27s, right 0.22s;
+      box-shadow: 2px 2px 14px rgba(31,59,77,0.15);
+      z-index: 2;
+      text-align: right;
+      letter-spacing: .5px;
+    }
+    .liwan-side-link:focus .liwan-icon-label,
+    .liwan-side-link:hover .liwan-icon-label {
+      opacity: 1;
+      pointer-events: auto;
+      right: 75px;
+    }
+
+    /* Large clickable area for accessibility */
+    .liwan-side-link:active {
+      background: #223a46;
+      color: #fff;
+    }
+
+    /* Icons centered */
+    .liwan-side-link i {
+      margin: 0 auto;
+      transition: color 0.17s;
+    }
+    /* Ensure minimum hit area */
+    @media (max-width: 600px) {
+      .liwan-sidenav { width: 65px; }
+      .liwan-side-link { width: 48px; height: 48px; font-size: 21px;}
+      .liwan-side-link .liwan-icon-label { font-size: .99em; min-width: 55px; padding:7px 13px 7px 8px;}
+    }
+  </style>
+  <script>
+    function isUserLoggedIn() {
+      return localStorage.getItem("isLoggedIn") === "true";
+    }
+  </script>
+</head>
+<body>
+  <!-- شريط التنقل الجانبي الثابت -->
+  <nav class="liwan-sidenav" aria-label="شريط التنقل الجانبي الثابت">
+    <ul>
+      <li>
+        <a href="index.html" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span class="liwan-icon-label">الرئيسية</span>
+        </a>
+      </li>
+      <li>
+        <a href="profile.html" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-user-circle" aria-hidden="true"></i>
+          <span class="liwan-icon-label">الملف الشخصي</span>
+        </a>
+      </li>
+      <li>
+        <a href="/chat" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-comments" aria-hidden="true"></i>
+          <span class="liwan-icon-label">الدردشة</span>
+        </a>
+      </li>
+      <li>
+        <a href="/activities" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+          <span class="liwan-icon-label">الأنشطة</span>
+        </a>
+      </li>
+      <li>
+        <a href="/store" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-store" aria-hidden="true"></i>
+          <span class="liwan-icon-label">المتجر</span>
+        </a>
+      </li>
+      <li>
+        <a href="/transport" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-bus" aria-hidden="true"></i>
+          <span class="liwan-icon-label">التنقلات</span>
+        </a>
+      </li>
+      <li>
+        <a href="/it-support" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-headset" aria-hidden="true"></i>
+          <span class="liwan-icon-label">الدعم التقني</span>
+        </a>
+      </li>
+      <li>
+        <a href="/about" class="liwan-side-link" tabindex="0">
+          <i class="fas fa-circle-info" aria-hidden="true"></i>
+          <span class="liwan-icon-label">عن ليوان</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <script>
+    // إمكانية: فتح التسمية عند التنقل بالكيبورد مع tab/focus
+    // التأكد من قابلية التنقل بالجهاز اللوحي والجوال
+    document.querySelectorAll('.liwan-side-link').forEach(function(link){
+      // لكسر التركيز بعد الضغط (من أجل التفاعل بلوحة المفاتيح)
+      link.addEventListener('keydown', function(e){
+        if(e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          link.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
